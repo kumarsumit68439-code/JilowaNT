@@ -1,6 +1,6 @@
 ---
-title: 'How PocketNT works: a Windows kernel inside an Android app'
-description: The ideas and designs behind PocketNT, from the first system call to Firefox, and what we learned in the days since the release.
+title: 'How JilowaNT works: a Windows kernel inside an Android app'
+description: The ideas and designs behind JilowaNT, from the first system call to Firefox, and what we learned in the days since the release.
 slug: how-pocketnt-works
 authors: [everettjf]
 date: 2026-12-26
@@ -10,10 +10,10 @@ image: /images/firefox.jpg
 import Video from '@site/src/components/Video';
 import Diagram from '@site/src/components/Diagram';
 
-Yesterday we [released PocketNT](/blog/merry-christmas), which runs Windows on ARM64 programs on Android without a virtual
+Yesterday we [released JilowaNT](/blog/merry-christmas), which runs Windows on ARM64 programs on Android without a virtual
 machine. How can that work? This post opens the box: the idea, the designs that carry it, and what we found out since.
 
-![Firefox for Windows, running on Android, shows the website of PocketNT](/images/firefox.jpg)
+![Firefox for Windows, running on Android, shows the website of JilowaNT](/images/firefox.jpg)
 
 {/* truncate */}
 
@@ -33,7 +33,7 @@ the libraries with it, cannot tell the difference.
 So we did not write new versions of Windows' libraries. We use Microsoft's own, which users download from Microsoft, and wrote what is below
 them: a kernel. It is an ordinary Android program, without root and without special rights.
 
-<Diagram name="architecture" alt="PocketNT's architecture, from top to bottom: programs; Windows' own DLLs; system calls; PocketNT; and below it Android, Linux (beta) or macOS (beta)" />
+<Diagram name="architecture" alt="JilowaNT's architecture, from top to bottom: programs; Windows' own DLLs; system calls; JilowaNT; and below it Android, Linux (beta) or macOS (beta)" />
 
 That line, high enough to be small and low enough to be exact, decides everything else. There are
 [hundreds of system calls](/docs/architecture) to answer, but only one set of them, instead of tens of thousands of functions in thousands of
@@ -46,13 +46,13 @@ ARM64 Windows enters its kernel with the instruction `svc #0` and a number in th
 Windows call number would reach the phone's Linux kernel, which would do something else entirely.
 
 Linux has the help we need: *seccomp*, a filter that browsers use for their sandboxes. Ours says that an `svc` from
-PocketNT's own code goes through, and any other raises a signal instead. The handler of that signal is our kernel's door.
+JilowaNT's own code goes through, and any other raises a signal instead. The handler of that signal is our kernel's door.
 
-<Diagram name="syscall" alt="The way of a system call: from Notepad through kernel32 and ntdll to svc; seccomp turns it into a signal; PocketNT answers it with calls to Linux" />
+<Diagram name="syscall" alt="The way of a system call: from Notepad through kernel32 and ntdll to svc; seccomp turns it into a signal; JilowaNT answers it with calls to Linux" />
 
 Two details matter here:
 
-- **The numbers change** with nearly every Windows build. So PocketNT has no table of them. When it starts, it reads the few instructions of each
+- **The numbers change** with nearly every Windows build. So JilowaNT has no table of them. When it starts, it reads the few instructions of each
   `Nt…` function in the user's own `ntdll.dll`, sees which number is there, and connects it to our handler of that name. When we
   moved from Windows 11 24H2 to 26H2, this part needed no change.
 - **The register `x18`** belongs to Windows, which keeps a pointer to the current thread there. Android's own code uses it for
@@ -69,7 +69,7 @@ registry, the state of locks and events. When a program calls a service, the mes
 A call and its answer take 0.7 to 1.7 milliseconds.
 
 **One DLL, once in memory.** Windows lays out its files in a way that Linux cannot map directly. The simple solution is
-to copy each DLL into each process. With 13 processes on an idle desktop, that is a lot of the same. So PocketNT writes a second copy of
+to copy each DLL into each process. With 13 processes on an idle desktop, that is a lot of the same. So JilowaNT writes a second copy of
 each DLL to storage, laid out as it has to be in memory and moved to an address of its own that is the same in every process.
 Now all of them can map one file, and Android can drop its pages when it needs the space.
 
@@ -90,10 +90,10 @@ system calls, which may send more messages. These calls nest on one stack, and a
 all.
 
 **Our own taskbar.** The icons on the desktop and the folder windows are Microsoft's code. Start and the taskbar are ours. In Windows 11
-those two are packaged apps drawn with XAML, which needs services that PocketNT does not have yet. So a small program asks for
+those two are packaged apps drawn with XAML, which needs services that JilowaNT does not have yet. So a small program asks for
 the windows that are open, as any alternative shell does on Windows, and draws the rest.
 
-![PocketNT's Start menu over the desktop](/images/start.jpg)
+![JilowaNT's Start menu over the desktop](/images/start.jpg)
 
 ## The GPU
 
@@ -122,13 +122,13 @@ Windows expects a mouse, a keyboard and a large screen. Some of what we did abou
 - **Zoom** with two fingers, scroll with one, right-click with a long press.
 - **Sharp text.** A pixel of Windows is a pixel of the screen, and programs draw at the screen's DPI.
 - **The keyboard comes when you tap a text field.** For ordinary programs that is easy, since they tell Windows where their caret is.
-  Browsers and many others draw it themselves and tell nobody. So after a tap, PocketNT looks at the picture for something that a caret does
+  Browsers and many others draw it themselves and tell nobody. So after a tap, JilowaNT looks at the picture for something that a caret does
   and little else: a thin upright bar of one colour that comes and goes.
 - **A window can leave the desktop** and become an Android window with its own card among the recent apps.
 
 ## Since the release
 
-The work went on, and came out in [three releases](https://github.com/everettjf/PocketNT/releases):
+The work went on, and came out in [three releases](https://github.com/kumarsumit68439-code/JilowaNT/releases):
 
 | Version | What it is about |
 | --- | --- |
@@ -138,7 +138,7 @@ The work went on, and came out in [three releases](https://github.com/everettjf/
 
 For 0.1.3 we took programs that we had not tried before. Each that failed showed something our kernel did not know:
 
-![Visual Studio Code on PocketNT with a small web server in JavaScript](/images/vscode.jpg)
+![Visual Studio Code on JilowaNT with a small web server in JavaScript](/images/vscode.jpg)
 
 - **LibreOffice** installed without complaint and did not start. Its installer brings Microsoft's runtime libraries for three processors, and had chosen
   those for Intel. It asks the registry which processor there is. Windows' setup image says `arm64` there. When a real Windows
@@ -154,15 +154,15 @@ For 0.1.3 we took programs that we had not tried before. Each that failed showed
   returns. We did it a moment later, and by then the memory for the answer belonged to something else.
 - **Paint.NET** came up in its test and crashed about every second time when it was started from the desktop, where more goes on at once. To clean up memory,
   .NET stops its threads, and asks the kernel to call a function in the middle of whatever they do. We had accepted that request and delivered
-  it without the data that belongs to it. Now PocketNT says that it cannot do this, as older versions of Windows do, and .NET takes
+  it without the data that belongs to it. Now JilowaNT says that it cannot do this, as older versions of Windows do, and .NET takes
   another way. An honest no beats a wrong yes.
 
-![Paint.NET on PocketNT, with a picture, its tools, history, layers and colors](/images/paintnet.jpg)
+![Paint.NET on JilowaNT, with a picture, its tools, history, layers and colors](/images/paintnet.jpg)
 
-![LibreOffice Writer on PocketNT](/images/libreoffice.jpg)
+![LibreOffice Writer on JilowaNT](/images/libreoffice.jpg)
 
 None of these is in a manual. We find them by watching what a program asks for, what it gets, and what it does next. That is also
-how the project stays clean: PocketNT is written from public documentation, public structure layouts, and
+how the project stays clean: JilowaNT is written from public documentation, public structure layouts, and
 this kind of observation. There is no Microsoft code in it.
 
 ## How we know that it works
@@ -180,5 +180,5 @@ programs are kept but not enforced, so open only what you trust. The [roadmap](/
 next.
 
 And we have one phone. If you have a different one, [install it](/docs/install), try your favourite program, and
-[tell us](https://github.com/everettjf/PocketNT/issues) or come to [Discord](https://discord.gg/GJquA7AbEs) and
+[tell us](https://github.com/kumarsumit68439-code/JilowaNT/issues) or come to [Discord](https://discord.gg/GJquA7AbEs) and
 [Telegram](https://t.me/pocketnt). Most of what gets better from here starts with somebody saying what broke.

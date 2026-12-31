@@ -12,7 +12,7 @@ export default function repoLinks() {
         const full = path.resolve(path.dirname(file.path), target);
         if (!full.startsWith(docs + path.sep)) {
           const inRepo = path.relative(path.dirname(docs), full).split(path.sep).join('/');
-          node.url = `https://github.com/everettjf/PocketNT/blob/main/${inRepo}${anchor ? `#${anchor}` : ''}`;
+          node.url = `https://github.com/kumarsumit68439-code/JilowaNT/blob/main/${inRepo}${anchor ? `#${anchor}` : ''}`;
         }
       }
       node.children?.forEach(visit);

@@ -5,7 +5,7 @@ drives on Android without root via Android's `UsbManager` API.
 
 ## Phases
 
-1. **Android USB Host discovery & FD acquisition (`app/src/com/pocketnt/app/UsbOptical.java`)**
+1. **Android USB Host discovery & FD acquisition (`app/src/com/sumit/jilowant/UsbOptical.java`)**
    - Scans connected USB Mass Storage (`class 0x08`) Bulk-Only Transport (`protocol 0x50`) devices with optical/SCSI subclasses
      (`0x02` ATAPI/MMC, `0x05` SFF-8070i, `0x06` SCSI).
    - Requests user permission via `UsbManager.requestPermission()` (matching how `termux-usb` works).

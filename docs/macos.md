@@ -7,9 +7,9 @@
   passed on, so scripts can use them.
 
 Both have sound, and the app draws with the Mac's GPU. The [download](https://github.com/kumarsumit68439-code/JilowaNT/releases/latest) is
-`PocketNT-VERSION-macos-arm64.zip`; [development.md](development.md) says how to build them.
+`JilowaNT-VERSION-macos-arm64.zip`; [development.md](development.md) says how to build them.
 
-PocketNT needs a Linux. On a Mac it brings one: 8 MB, in a small virtual machine that the first command starts in about a fifth of a second
+JilowaNT needs a Linux. On a Mac it brings one: 8 MB, in a small virtual machine that the first command starts in about a fifth of a second
 and that turns itself off when nobody has used it for a minute. You need not install or set up anything else, and no password is asked for.
 
 ## What you need
@@ -25,20 +25,20 @@ is for you to find out. In particular, **it is not settled whether they cover us
 
 ![The Windows desktop with File Explorer and Task Manager in a window on a Mac; the desktop around it is drawn](../site/static/images/mac.jpg)
 
-Unpack the archive, move `PocketNT.app` to your programs and open it. The first time it asks for the language of Windows and whether you accept Microsoft's terms, then downloads and installs Windows.
-A download that was interrupted goes on where it stopped. Windows is in `~/Library/Application Support/PocketNT/windows.img`.
+Unpack the archive, move `JilowaNT.app` to your programs and open it. The first time it asks for the language of Windows and whether you accept Microsoft's terms, then downloads and installs Windows.
+A download that was interrupted goes on where it stopped. Windows is in `~/Library/Application Support/JilowaNT/windows.img`.
 
 - **Keys.** Command and Control are both Windows' Ctrl, so ⌘C and ⌘V copy and paste. Option is Alt. The right Command key is the Windows key.
   ⌘Q, ⌘H, ⌘M and ⌃⌘F stay the Mac's. The Mac's input methods work.
 - **Clipboard.** Text goes both ways.
-- **Sound.** Programs play through the Mac's speakers. The first one that records makes macOS ask whether PocketNT may use the microphone.
+- **Sound.** Programs play through the Mac's speakers. The first one that records makes macOS ask whether JilowaNT may use the microphone.
 - **GPU.** Direct3D 10 and 11 and OpenGL 3.3 draw with it, through Metal. `POCKETNT_GPU=0` in the environment of the app has the processor draw instead.
 - **Size.** The desktop follows the window. ⌃⌘F is for full screen.
-- **Programs of the Mac's disk.** Open an `.exe`, `.msi`, `.bat` or `.cmd` with PocketNT in the Finder, or find it on drive `Z:`.
+- **Programs of the Mac's disk.** Open an `.exe`, `.msi`, `.bat` or `.cmd` with JilowaNT in the Finder, or find it on drive `Z:`.
 - **Quit.** ⌘Q shuts Windows down. Programs with something unsaved ask first, and Windows goes on if you cancel. *Turn Off at Once* asks nobody.
 - **Update.** A newer app gives Windows its new drivers by itself.
 
-If something goes wrong, attach `~/Library/Logs/PocketNT/kernel.log` to your [report](https://github.com/kumarsumit68439-code/JilowaNT/issues/new/choose);
+If something goes wrong, attach `~/Library/Logs/JilowaNT/kernel.log` to your [report](https://github.com/kumarsumit68439-code/JilowaNT/issues/new/choose);
 `kernel.last.log` is that of the start before, and `setup.log` that of an installation which failed. To remove everything, delete the app and the folder in `Application Support`.
 
 ## The command
@@ -47,10 +47,10 @@ It is inside the app. A link makes it short to call:
 
 ```bash
 sudo mkdir -p /usr/local/bin
-sudo ln -s /Applications/PocketNT.app/Contents/Resources/pocketnt/pocketnt /usr/local/bin/pocketnt
+sudo ln -s /Applications/JilowaNT.app/Contents/Resources/pocketnt/pocketnt /usr/local/bin/pocketnt
 ```
 
-It uses the Windows that the app has installed, also while the app runs. The examples below say `./pocketnt`, as from the folder `/Applications/PocketNT.app/Contents/Resources/pocketnt`.
+It uses the Windows that the app has installed, also while the app runs. The examples below say `./pocketnt`, as from the folder `/Applications/JilowaNT.app/Contents/Resources/pocketnt`.
 Without the app's window, as over SSH or in scripts, `./setup.sh` in that folder installs Windows. It asks whether you accept Microsoft's terms, downloads Windows, checks
 every byte and unpacks what is needed into `windows.img`, the disk of the virtual machine. A download that was interrupted goes on where it stopped.
 
@@ -118,8 +118,8 @@ If it does not start, `pocketnt` shows its log. `--log 'k.log' -v` before the pr
 
 ### Update
 
-Once a day the app asks GitHub whether there is a new PocketNT, and shows it. GitHub sees that request like a visit to its website; nothing about you or
-the Mac is added to it. *PocketNT* → *Check Once a Day* turns it off, and *Check for a New Version…* asks at once. Put the new app in the place of the old one.
+Once a day the app asks GitHub whether there is a new JilowaNT, and shows it. GitHub sees that request like a visit to its website; nothing about you or
+the Mac is added to it. *JilowaNT* → *Check Once a Day* turns it off, and *Check for a New Version…* asks at once. Put the new app in the place of the old one.
 
 The new app gives Windows its new drivers when you open it. Who uses the command only runs `./setup.sh --update` instead.
 
@@ -132,13 +132,13 @@ The new app gives Windows its new drivers when you open it. Who uses the command
 - Drivers, and what depends on them.
 - Macs with an Intel processor, and those that are virtual machines themselves, as in most CI services.
 
-The [roadmap](roadmap.md) has the limits that PocketNT has everywhere.
+The [roadmap](roadmap.md) has the limits that JilowaNT has everywhere.
 
 ## What is in the archive from others
 
 - `lib/linux` is Linux 6.12.121, under the GPL, version 2 (`licenses/linux.txt`). Its source is
   [that of kernel.org](https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.121.tar.xz), unchanged; `licenses/linux.config` is its configuration,
-  and `macos/build_linux.sh` in PocketNT's repository builds it.
+  and `macos/build_linux.sh` in JilowaNT's repository builds it.
 - `lib/libkrun.dylib` is [libkrun](https://github.com/containers/libkrun) 2.0.0, which makes the virtual machine with the Mac's own hypervisor, and
   `lib/gvproxy` is [gvproxy](https://github.com/containers/gvisor-tap-vsock) 0.9.1, its network. Both are under the Apache license, version 2.
   gvproxy is unchanged; libkrun has the change in [`macos/libkrun.patch`](../macos/libkrun.patch).

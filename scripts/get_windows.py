@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "app/src/com/pocketnt/app/WindowsImage.java"
+SOURCE = ROOT / "app/src/com/sumit/jilowant/WindowsImage.java"
 
 args = sys.argv[1:]
 text = SOURCE.read_text(encoding="utf-8")

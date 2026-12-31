@@ -5,7 +5,7 @@
 # and pntsetup, which unpacks the Windows image, as libpntsetup.so. The Windows
 # programs of our own, the shell, the graphics driver and the audio library, are
 # assets: the app puts them into its root, so an update brings them along. They need zig.
-# POCKETNT_APP_ID=com.pocketnt.app.test makes an app that can be installed beside the usual one.
+# POCKETNT_APP_ID=com.sumit.jilowant.test makes an app that can be installed beside the usual one.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
@@ -30,7 +30,7 @@ fi
 rm -rf "$OUT"
 mkdir -p "$OUT/res" "$OUT/classes" "$OUT/dex" "$OUT/apk/lib/arm64-v8a" "$OUT/apk/assets"
 
-ID="${POCKETNT_APP_ID:-com.pocketnt.app}"
+ID="${POCKETNT_APP_ID:-com.sumit.jilowant}"
 sed -E "s/com\.pocketnt\.app\.(files|documents)\"/$ID.\1\"/" "$ROOT/app/AndroidManifest.xml" > "$OUT/AndroidManifest.xml"
 "$BT/aapt2" compile --dir "$ROOT/app/res" -o "$OUT/res/compiled.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$ANDROID_JAR" \

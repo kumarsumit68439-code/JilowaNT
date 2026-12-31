@@ -6,15 +6,15 @@ const VIDEOS = {
     id: '5ws9RY33JBY',
     picture: '/images/video-x64.jpg',
     name: 'New in 0.2.0: x64 programs',
-    title: 'PocketNT 0.2.0: x64 Windows programs on Android',
-    caption: 'PocketNT 0.2.0 on a Pixel 10 Pro, 1:40: x64 programs, LibreOffice, and what else is new.',
+    title: 'JilowaNT 0.2.0: x64 Windows programs on Android',
+    caption: 'JilowaNT 0.2.0 on a Pixel 10 Pro, 1:40: x64 programs, LibreOffice, and what else is new.',
   },
   first: {
     id: 'SWrLO1bKi5s',
     picture: '/images/video.jpg',
     name: 'From the download to the desktop',
-    title: 'PocketNT, from the download of Windows to its desktop',
-    caption: 'PocketNT 0.1.0 on a Pixel 10 Pro, 1:49: from the download of Windows to its programs.',
+    title: 'JilowaNT, from the download of Windows to its desktop',
+    caption: 'JilowaNT 0.1.0 on a Pixel 10 Pro, 1:49: from the download of Windows to its programs.',
   },
 } as const;
 type Name = keyof typeof VIDEOS;

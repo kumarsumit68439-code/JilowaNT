@@ -5,7 +5,7 @@ import Layout from '@theme/Layout';
 import Video from '@site/src/components/Video';
 import styles from './index.module.css';
 
-const github = 'https://github.com/everettjf/PocketNT';
+const github = 'https://github.com/kumarsumit68439-code/JilowaNT';
 
 function Picture({name, alt, height = 717, children}: {name: string; alt: string; height?: number; children: React.ReactNode}) {
   return (
@@ -20,15 +20,15 @@ function Picture({name, alt, height = 717, children}: {name: string; alt: string
 
 export default function Home() {
   return (
-    <Layout description="PocketNT is a user-mode NT kernel. It runs unmodified Windows programs on Android phones and tablets, and in beta on computers with Linux and on Macs: ARM64 natively, x64 and 32-bit x86 too.">
+    <Layout description="JilowaNT is a user-mode NT kernel. It runs unmodified Windows programs on Android phones and tablets, and in beta on computers with Linux and on Macs: ARM64 natively, x64 and 32-bit x86 too.">
       <Head>
-        <title>PocketNT: Windows programs on Android, Linux and Mac</title>
+        <title>JilowaNT: Windows programs on Android, Linux and Mac</title>
       </Head>
       <div className={styles.wrap}>
         <header>
           <h1 className={styles.title}>Windows programs on Android, Linux and Mac</h1>
           <p className={styles.lead}>
-            PocketNT is an NT kernel that runs as an ordinary Android app, without a virtual machine. ARM64 programs run on the
+            JilowaNT is an NT kernel that runs as an ordinary Android app, without a virtual machine. ARM64 programs run on the
             phone's own processor as they are. Programs for Intel and AMD (x64, and 32-bit x86) run too, with Prism, the translator
             that Windows 11 for Arm brings. Linux and Mac are in beta, new in version 0.5.0.
           </p>
@@ -53,12 +53,12 @@ export default function Home() {
               <div>
                 <h3>Linux <span className={styles.beta}>Beta</span></h3>
                 <p>Computers with ARM64 or x64. No root and no virtual machine. On x64, programs for x64 and x86 need no translator.</p>
-                <p><Link to="/docs/linux">PocketNT on Linux</Link></p>
+                <p><Link to="/docs/linux">JilowaNT on Linux</Link></p>
               </div>
               <div>
                 <h3>macOS <span className={styles.beta}>Beta</span></h3>
-                <p>Macs with an Apple chip, drawing with their GPU. PocketNT brings the Linux that it needs, 8 MB in a small virtual machine.</p>
-                <p><Link to="/docs/macos">PocketNT on a Mac</Link></p>
+                <p>Macs with an Apple chip, drawing with their GPU. JilowaNT brings the Linux that it needs, 8 MB in a small virtual machine.</p>
+                <p><Link to="/docs/macos">JilowaNT on a Mac</Link></p>
               </div>
             </div>
             <div className={styles.two}>
@@ -84,7 +84,7 @@ export default function Home() {
                 Linux, is the kernel it calls: for memory, files, windows, and everything else.
               </p>
               <p>
-                PocketNT is that kernel. It loads the program and Windows' own DLLs into an ordinary process, catches each system
+                JilowaNT is that kernel. It loads the program and Windows' own DLLs into an ordinary process, catches each system
                 call they make, and answers it.
               </p>
               <p>Every Windows process is a Linux process, on a phone an Android one. Direct3D 11 and OpenGL draw through the Vulkan driver, on a Mac through Metal.</p>
@@ -96,7 +96,7 @@ export default function Home() {
               <div><strong>A Windows program</strong><span>unmodified, ARM64, x64 or x86</span></div>
               <div><strong>Windows' own DLLs</strong><span>ntdll, kernel32, user32, d3d11 and the rest</span></div>
               <div className={styles.cross}>system calls, caught with seccomp</div>
-              <div className={styles.ours}><strong>PocketNT</strong><span>NT kernel, window manager, GDI, graphics and sound drivers</span></div>
+              <div className={styles.ours}><strong>JilowaNT</strong><span>NT kernel, window manager, GDI, graphics and sound drivers</span></div>
               <div><strong>Android, Linux or macOS</strong><span>Linux kernel, Vulkan or Metal; the last two in beta</span></div>
             </div>
           </section>
@@ -107,7 +107,7 @@ export default function Home() {
             <div className={styles.two}>
               <Picture name="calc-x64" alt="LibreOffice Calc with a table of sales by month and a chart">LibreOffice Calc, its x64 version.</Picture>
               <Picture name="audacity-x64" alt="Audacity 4 playing a stereo track">Audacity 4, for x64, with sound.</Picture>
-              <Picture name="firefox" alt="Firefox showing the website of PocketNT">Firefox. Microsoft Edge runs too.</Picture>
+              <Picture name="firefox" alt="Firefox showing the website of JilowaNT">Firefox. Microsoft Edge runs too.</Picture>
               <Picture name="vscode" alt="Visual Studio Code with a small web server in JavaScript">Visual Studio Code, an Electron program.</Picture>
               <Picture name="libreoffice" alt="LibreOffice Writer with a short letter">LibreOffice Writer, installed from its MSI package.</Picture>
               <Picture name="paintnet" alt="Paint.NET with a picture, its tools, history, layers and colors">Paint.NET, on a current .NET.</Picture>
@@ -122,7 +122,7 @@ export default function Home() {
             <h2>A desktop, and more than one program on it</h2>
             <div className={styles.two}>
               <Picture name="explorer" alt="File Explorer with its ribbon and the folders Desktop, Documents, Downloads, Pictures, Music and Videos">File Explorer: copy, move, rename, undo, the Recycle Bin.</Picture>
-              <Picture name="switcher" alt="The window switcher with thumbnails of PowerShell, Task Manager and File Explorer">PocketNT's own taskbar and window switcher.</Picture>
+              <Picture name="switcher" alt="The window switcher with thumbnails of PowerShell, Task Manager and File Explorer">JilowaNT's own taskbar and window switcher.</Picture>
             </div>
             <p>
               On the phone, one finger scrolls and two zoom, the keyboard comes when you tap a text field, and any program can have

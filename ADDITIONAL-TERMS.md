@@ -7,7 +7,7 @@ allows under (c), (d) and (e). They apply to the material in this repository who
    "PocketNT" or to the PocketNT icon.
 2. **Changed versions are marked as different.** If you convey a changed version, do not present it as PocketNT or as an edition of it. It must
    not use as its own name "PocketNT", "PocketNT" with something added before or after it, or another name that is easily mistaken for it;
-   nor the PocketNT icon, or one that is easily mistaken for it, as its own icon. Its application ID must not be `com.pocketnt.app`.
+   nor the PocketNT icon, or one that is easily mistaken for it, as its own icon. Its application ID must not be `com.sumit.jilowant`.
 3. **No use for publicity.** The names of PocketNT and of its authors must not be used to advertise a changed version, or to suggest that they
    made, checked or support it.
 

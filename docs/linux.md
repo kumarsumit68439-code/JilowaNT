@@ -1,13 +1,13 @@
 # On a computer with Linux
 
-**Beta, since version 0.5.0.** PocketNT runs programs of Windows on an ordinary Linux, on ARM64 and on x64, without a virtual machine and without root.
+**Beta, since version 0.5.0.** JilowaNT runs programs of Windows on an ordinary Linux, on ARM64 and on x64, without a virtual machine and without root.
 There are two ways to use it, and both can use the same Windows:
 
 - [The desktop](#the-desktop) shows Windows in a window, with sound and the GPU.
 - [The command](#the-command) runs `cmd.exe`, PowerShell and other console programs in the terminal. What programs print and their exit codes are
   passed on, so scripts can use them.
 
-It is the kernel of the Android app. The archives, `PocketNT-VERSION-linux-x64.tar.gz` for PCs with Intel or AMD and `PocketNT-VERSION-linux-arm64.tar.gz` for ARM, are among the
+It is the kernel of the Android app. The archives, `JilowaNT-VERSION-linux-x64.tar.gz` for PCs with Intel or AMD and `JilowaNT-VERSION-linux-arm64.tar.gz` for ARM, are among the
 [downloads](https://github.com/kumarsumit68439-code/JilowaNT/releases/latest); [development.md](development.md) says how to build them.
 
 ## What you need
@@ -26,7 +26,7 @@ The archive contains no Windows. The script gets it from Microsoft, whose licens
 is for you to find out. In particular, **it is not settled whether they cover use in CI**, on computers that are not yours.
 
 For a Mac there is [an archive of its own](macos.md). The one for ARM64 also runs in a Linux container or virtual machine on a Mac with an Apple chip. Windows' code reads the processor's cycle counter, at which some
-virtual machines there end as a whole, with all that runs in them. PocketNT replaces that instruction in every program and DLL it loads, but not in
+virtual machines there end as a whole, with all that runs in them. JilowaNT replaces that instruction in every program and DLL it loads, but not in
 code that a program makes or unpacks while it runs. None of what was tried does that.
 
 ## The desktop
@@ -39,7 +39,7 @@ downloads and installs Windows with Microsoft Edge.
 ```bash
 ./pocketnt-desktop
 ./pocketnt-desktop setup.exe       # opens a program or a document in it
-./pocketnt-desktop --menu          # adds PocketNT to the menu of your desktop; --no-menu removes it
+./pocketnt-desktop --menu          # adds JilowaNT to the menu of your desktop; --no-menu removes it
 ```
 
 - **Size.** The desktop follows the window. Ctrl+Alt+Enter is for full screen, and back.
@@ -54,8 +54,8 @@ If something goes wrong, attach `~/.local/state/pocketnt/kernel.log` to your [re
 ## The command
 
 ```bash
-tar -xzf PocketNT-*-linux-arm64.tar.gz
-cd PocketNT-linux-arm64
+tar -xzf JilowaNT-*-linux-arm64.tar.gz
+cd JilowaNT-linux-arm64
 ./setup.sh
 ```
 
@@ -103,7 +103,7 @@ Time zone, name servers, `/etc/hosts` and trusted certificate authorities are th
 
 ### Update
 
-Once a day the program with the window asks GitHub whether there is a new PocketNT, and shows it. GitHub sees that request like a visit to its website;
+Once a day the program with the window asks GitHub whether there is a new JilowaNT, and shows it. GitHub sees that request like a visit to its website;
 nothing about you or the computer is added to it. `./pocketnt-desktop --no-updates` turns it off. The command never asks.
 
 Unpack the new archive over the old one, then give Windows the new drivers:
@@ -128,4 +128,4 @@ Nothing of this needs a change on an ordinary Debian, Ubuntu or Fedora.
 - Drivers, and what depends on them.
 - **The GPU has been tried with Mesa's software driver only**, and not with one of AMD, Intel or NVIDIA. [Tell us](https://github.com/kumarsumit68439-code/JilowaNT/issues/new/choose) how yours does.
 
-The [roadmap](roadmap.md) has the limits that PocketNT has everywhere.
+The [roadmap](roadmap.md) has the limits that JilowaNT has everywhere.

@@ -13,7 +13,7 @@
 namespace updates {
 namespace {
 
-constexpr const char* kPage = "https://github.com/everettjf/PocketNT/releases/latest";
+constexpr const char* kPage = "https://github.com/kumarsumit68439-code/JilowaNT/releases/latest";
 constexpr const char* kTag = "/releases/tag/v";
 constexpr long long kDay = 24 * 3600;
 

@@ -43,7 +43,7 @@ export default function software(context: LoadContext): Plugin {
       for (const [name, get, tried] of rows(text, 'For the console')) add(name, '', get, tried, 'arm64');
       for (const [name, get, tried] of rows(text, 'For x64')) add(name, '', get, tried, 'x64');
       for (const [name, get, tried] of rows(text, 'For x86 (32-bit)')) add(name, '', get, tried, 'x86');
-      const tested = text.match(/Last tested with (PocketNT [\d.]+ and Windows 11 \w+)/)?.[1];
+      const tested = text.match(/Last tested with (JilowaNT [\d.]+ and Windows 11 \w+)/)?.[1];
       if (!tested) throw new Error('docs/programs.md does not say what it was tested with');
       const reported = rows(text, 'Reported by users').map(([name, kind, what]): Reported => {
         const m = name.match(/^\[([^\]]+)\]\(([^)]+)\)$/);

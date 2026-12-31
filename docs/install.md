@@ -1,6 +1,6 @@
 # Install
 
-This page is about phones and tablets, where PocketNT needs nothing else: no computer, no adb, no root. For computers there are betas,
+This page is about phones and tablets, where JilowaNT needs nothing else: no computer, no adb, no root. For computers there are betas,
 with pages of their own: [Linux](linux.md) and [the Mac](macos.md).
 
 ## What you need
@@ -46,9 +46,9 @@ Three things that many reports turn out to be:
   the GPU lacks. That Task Manager shows no GPU does not mean that it is not used.
 - **Windows is gone after a while.** Android ended it to get memory back. Close other apps before a browser is opened, and see
   [When Android ends Windows](use.md#when-android-ends-windows).
-- **An installer fails.** Many installers are 32-bit programs, also those of 64-bit programs. They need PocketNT 0.2.5 or later, and a Windows
+- **An installer fails.** Many installers are 32-bit programs, also those of 64-bit programs. They need JilowaNT 0.2.5 or later, and a Windows
   that was installed with it.
 
-*Help and feedback* → *Report a problem* → *Save and open GitHub* puts a log into the phone's `Download/PocketNT` folder and opens the page for
-a new [issue](https://github.com/kumarsumit68439-code/JilowaNT/issues/new/choose): attach the file there. PocketNT is developed on two phones, a Pixel 10 Pro and a Pixel 6, so reports from others help most.
+*Help and feedback* → *Report a problem* → *Save and open GitHub* puts a log into the phone's `Download/JilowaNT` folder and opens the page for
+a new [issue](https://github.com/kumarsumit68439-code/JilowaNT/issues/new/choose): attach the file there. JilowaNT is developed on two phones, a Pixel 10 Pro and a Pixel 6, so reports from others help most.
 Nothing is sent by itself.

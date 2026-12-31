@@ -7,7 +7,7 @@ Two decisions stand:
 
 - **No translator of our own.** ARM64 programs run natively. x64 programs run with Prism, the translator that Windows 11 for Arm
   brings, since so many asked for them, and from 0.2.5 on 32-bit programs (x86) too.
-- **English first.** PocketNT, its documentation and its tests are to work with an English Windows before any other.
+- **English first.** JilowaNT, its documentation and its tests are to work with an English Windows before any other.
   Chinese stays supported, and other languages of Windows follow. The app itself speaks 25.
 
 ## 0.1.0 (done)
@@ -17,7 +17,7 @@ The first public version. A phone is all it takes to get to a Windows desktop an
 | Area | What there is |
 | --- | --- |
 | Kernel | Loader, memory, files, registry, processes, local RPC, COM, services, sockets, a user account that logs on |
-| Desktop | Icons, folder windows, the Recycle Bin; PocketNT's own Start menu, taskbar and window switcher |
+| Desktop | Icons, folder windows, the Recycle Bin; JilowaNT's own Start menu, taskbar and window switcher |
 | Graphics | Direct3D 11 on the phone's GPU, Direct2D, DirectWrite; Direct3D 9 and 12 on the processor |
 | Frameworks | .NET Framework, PowerShell, MSI installers, sound, Microsoft Edge |
 | Phone | Setup that downloads Windows, touch and keyboard, programs as Android windows, the phone's files as a drive |
@@ -154,7 +154,7 @@ There is no 0.2.4: the app's languages are part of this version.
 ## 0.2.7: More phones, and easier to use (done)
 
 - **When Android ends Windows**, the app says why and leads to the settings that help on this phone ([#6](https://github.com/kumarsumit68439-code/JilowaNT/issues/6), [#94](https://github.com/kumarsumit68439-code/JilowaNT/issues/94), [#99](https://github.com/kumarsumit68439-code/JilowaNT/issues/99), [#343](https://github.com/kumarsumit68439-code/JilowaNT/issues/343)).
-- **Tablets where something of the system is at an address that PocketNT needs** ([#259](https://github.com/kumarsumit68439-code/JilowaNT/issues/259), [#340](https://github.com/kumarsumit68439-code/JilowaNT/issues/340)): it looks for another one. We have no such tablet and wait for word
+- **Tablets where something of the system is at an address that JilowaNT needs** ([#259](https://github.com/kumarsumit68439-code/JilowaNT/issues/259), [#340](https://github.com/kumarsumit68439-code/JilowaNT/issues/340)): it looks for another one. We have no such tablet and wait for word
   from its users.
 - **Google Play Protect**: the app no longer asks to install others, and the documentation says what to do about the warning. Only Google can take it back.
 - **On a phone's screen**: a clearer menu and the newest versions in *Get programs* ([#356](https://github.com/kumarsumit68439-code/JilowaNT/pull/356)), keys above the keyboard ([#357](https://github.com/kumarsumit68439-code/JilowaNT/issues/357)), scrolling without zooming ([#358](https://github.com/kumarsumit68439-code/JilowaNT/issues/358)), the wheel's
@@ -183,7 +183,7 @@ A smaller version with fixes, before the work on games; the [changelog](https://
 - **Programs**: Visual Studio 2026 with C++ and MFC, up to a program that was built and started in it. Discord up to its sign-in, .NET programs that prefer 32-bit, and old programs with controls of their own such as Dev-C++.
 - **Installers that hung**, and letters that were missing in Direct2D.
 - **A start on Linux 3.18** ([#287](https://github.com/kumarsumit68439-code/JilowaNT/issues/287)). Only users with such phones can confirm it.
-- **The app**: a new version stays in the menu, reports have a better title, and there is a page about PocketNT.
+- **The app**: a new version stays in the menu, reports have a better title, and there is a page about JilowaNT.
 
 ## 0.2.11: Programs that stop (done)
 
@@ -223,7 +223,7 @@ Left over from 0.2.9 to 0.2.12:
 - **Installers that fail**, and programs with .NET that end at their start ([#392](https://github.com/kumarsumit68439-code/JilowaNT/issues/392)), where 0.2.10 did not help.
 - **Programs that could not be tried for 0.2.11**, and wait for a log, a tester or time: Java 6 ([#427](https://github.com/kumarsumit68439-code/JilowaNT/issues/427)), WorksLink ([#401](https://github.com/kumarsumit68439-code/JilowaNT/issues/401)), Douyin ([#448](https://github.com/kumarsumit68439-code/JilowaNT/issues/448)), the messages about helpers
   of Steam ([#449](https://github.com/kumarsumit68439-code/JilowaNT/issues/449)), GP Bikes and the STOVE client. KaraFun ([#433](https://github.com/kumarsumit68439-code/JilowaNT/issues/433)) checks itself and refuses to run; nothing is to be done about that here. Visual Studio's C3859 did not come back.
-- **Signing in with a Microsoft account** ([#246](https://github.com/kumarsumit68439-code/JilowaNT/issues/246), [#437](https://github.com/kumarsumit68439-code/JilowaNT/issues/437)) and **downloads by BITS** stop at the same error, 0x80070520: the *User Manager* service does not know the user. On Windows winlogon tells it, and PocketNT has none.
+- **Signing in with a Microsoft account** ([#246](https://github.com/kumarsumit68439-code/JilowaNT/issues/246), [#437](https://github.com/kumarsumit68439-code/JilowaNT/issues/437)) and **downloads by BITS** stop at the same error, 0x80070520: the *User Manager* service does not know the user. On Windows winlogon tells it, and JilowaNT has none.
 - **Shut down on a Huawei phone that then restarts** ([#409](https://github.com/kumarsumit68439-code/JilowaNT/issues/409)), also after quick taps: something below the app gives up, and we have no such phone.
 - **The desktop**: windows that turn transparent when they are moved in from outside ([#440](https://github.com/kumarsumit68439-code/JilowaNT/issues/440)), the flickering chart of the copy window ([#417](https://github.com/kumarsumit68439-code/JilowaNT/issues/417)), the empty list of Device Manager ([#450](https://github.com/kumarsumit68439-code/JilowaNT/issues/450)). Task Manager has no page for the GPU: Android does not
   let apps read how busy it is ([#238](https://github.com/kumarsumit68439-code/JilowaNT/issues/238)).
@@ -242,11 +242,11 @@ Larger pieces, which would hold up the fixes:
 - **The rest of Windows.UI.Composition**, with which newer programs and desktops, such as Smooth and [PixelPerch](https://github.com/Rover1218/PixelPerch), draw their windows. PixelPerch starts and shows
   its text, but not the shapes and the glass behind it.
 - **`InternetGetConnectedState`** says that there is no network, though there is one. Some installers warn because of it; one can go on.
-- **Another desktop instead of PocketNT's own**, such as WinRust: two taskbars get in each other's way ([#408](https://github.com/kumarsumit68439-code/JilowaNT/issues/408)). Programs that change Windows' own taskbar from inside, such as [PuwBar](https://github.com/erikpuw/puwbar), find none here.
+- **Another desktop instead of JilowaNT's own**, such as WinRust: two taskbars get in each other's way ([#408](https://github.com/kumarsumit68439-code/JilowaNT/issues/408)). Programs that change Windows' own taskbar from inside, such as [PuwBar](https://github.com/erikpuw/puwbar), find none here.
 - **Devices**: other HID devices than controllers, and MIDI ([#379](https://github.com/kumarsumit68439-code/JilowaNT/issues/379), [#372](https://github.com/kumarsumit68439-code/JilowaNT/issues/372)). We have none of the MIDI ones to test with.
 - Nitro PDF ([#248](https://github.com/kumarsumit68439-code/JilowaNT/issues/248)), and the [verification of developers](https://developer.android.com/developer-verification), which Android will ask for everywhere in 2027.
 
-Without a version yet: touches that reach programs as touches ([#698](https://github.com/kumarsumit68439-code/JilowaNT/issues/698)), and several desktops ([#696](https://github.com/kumarsumit68439-code/JilowaNT/issues/696)). Resource Monitor ([#126](https://github.com/kumarsumit68439-code/JilowaNT/issues/126)) needs the kernel's trace events, which PocketNT does not have. USB devices, a camera ([#282](https://github.com/kumarsumit68439-code/JilowaNT/issues/282)) and the phone's SD card are asked for as well. PocketNT on
+Without a version yet: touches that reach programs as touches ([#698](https://github.com/kumarsumit68439-code/JilowaNT/issues/698)), and several desktops ([#696](https://github.com/kumarsumit68439-code/JilowaNT/issues/696)). Resource Monitor ([#126](https://github.com/kumarsumit68439-code/JilowaNT/issues/126)) needs the kernel's trace events, which JilowaNT does not have. USB devices, a camera ([#282](https://github.com/kumarsumit68439-code/JilowaNT/issues/282)) and the phone's SD card are asked for as well. JilowaNT on
 Linux computers ([#247](https://github.com/kumarsumit68439-code/JilowaNT/issues/247)) and Macs came with 0.5.0, below.
 
 ## 0.3.0: Games (done)
@@ -305,7 +305,7 @@ Icons that were blank ([#895](https://github.com/kumarsumit68439-code/JilowaNT/i
 
 Again something could not wait: on a Mac, Windows was not installed when the app was where apps usually are ([#986](https://github.com/kumarsumit68439-code/JilowaNT/issues/986)), and LibreOffice's windows stayed empty in dark colors ([#982](https://github.com/kumarsumit68439-code/JilowaNT/issues/982)). The rest of the plan moves on by one version.
 
-- Both of these, and a setup that does not end where there is a file *PocketNT* among the phone's downloads ([#990](https://github.com/kumarsumit68439-code/JilowaNT/issues/990), [#954](https://github.com/kumarsumit68439-code/JilowaNT/issues/954)).
+- Both of these, and a setup that does not end where there is a file *JilowaNT* among the phone's downloads ([#990](https://github.com/kumarsumit68439-code/JilowaNT/issues/990), [#954](https://github.com/kumarsumit68439-code/JilowaNT/issues/954)).
 - Nine pull requests that were ready, three of them about sound: [#976](https://github.com/kumarsumit68439-code/JilowaNT/pull/976), [#977](https://github.com/kumarsumit68439-code/JilowaNT/pull/977), [#978](https://github.com/kumarsumit68439-code/JilowaNT/pull/978).
 
 ## 0.5.7: Graphics and games
@@ -351,7 +351,7 @@ desktops ([#696](https://github.com/kumarsumit68439-code/JilowaNT/issues/696)), 
 and are opened again when it comes.
 
 **To decide:** Microsoft Paint ([#617](https://github.com/kumarsumit68439-code/JilowaNT/issues/617)) and Office's setup ([#302](https://github.com/kumarsumit68439-code/JilowaNT/issues/302)) both end in Windows' licensing for Store programs (C0020036), whose
-service does not run here. Windows leaves that step out by itself where `clipc.dll` is missing. Whether PocketNT leaves the file out is open, and it has
+service does not run here. Windows leaves that step out by itself where `clipc.dll` is missing. Whether JilowaNT leaves the file out is open, and it has
 not been tried; until then both wait. Office 2016 from an .msi package may need another service, so this may not help there.
 
 ## 0.5.0: Computers (done, in beta)
@@ -382,13 +382,13 @@ Games that need an anti-cheat driver will not work. 32-bit games come after the 
 
 ## All along: more phones
 
-PocketNT is developed on two phones, a Pixel 10 Pro with a PowerVR GPU and a Pixel 6 with a Mali; there is none with Adreno to test on.
+JilowaNT is developed on two phones, a Pixel 10 Pro with a PowerVR GPU and a Pixel 6 with a Mali; there is none with Adreno to test on.
 Users have confirmed that the desktop runs and programs draw with the GPU on phones with Adreno. More phones have no version of
 their own, and go as far as reports from users carry them.
 
 - Reports from other phones come first among the fixes. The app makes them: *Help and feedback* → *Report a problem*.
 - Where a GPU fails its check, the processor draws, so that the desktop and ordinary programs can be used.
-- **Huawei's Maleoon** ([#146](https://github.com/kumarsumit68439-code/JilowaNT/issues/146), [#111](https://github.com/kumarsumit68439-code/JilowaNT/issues/111), [#237](https://github.com/kumarsumit68439-code/JilowaNT/issues/237)): its driver cannot share memory as PocketNT needs it. Android's own buffers may be a way around that.
+- **Huawei's Maleoon** ([#146](https://github.com/kumarsumit68439-code/JilowaNT/issues/146), [#111](https://github.com/kumarsumit68439-code/JilowaNT/issues/111), [#237](https://github.com/kumarsumit68439-code/JilowaNT/issues/237)): its driver cannot share memory as JilowaNT needs it. Android's own buffers may be a way around that.
 - **Adreno with older drivers or an older Linux** ([#108](https://github.com/kumarsumit68439-code/JilowaNT/issues/108), [#149](https://github.com/kumarsumit68439-code/JilowaNT/issues/149), [#150](https://github.com/kumarsumit68439-code/JilowaNT/issues/150)): the processor draws there. Another driver, such as Turnip ([#91](https://github.com/kumarsumit68439-code/JilowaNT/issues/91)), is a possible way.
 - Also not tried for real yet: a microphone, an external display with mouse and keyboard, and Android's split screen. Several people asked for the display.
 
@@ -406,7 +406,7 @@ Goal: enough programs, well enough tested, to rely on.
 - **Packaged apps** ([#131](https://github.com/kumarsumit68439-code/JilowaNT/issues/131)): the package platform and XAML, with `Windows.UI.Composition` drawn on the GPU.
   Settings, the Store's apps and `.msix` packages ([#260](https://github.com/kumarsumit68439-code/JilowaNT/issues/260)) need them. It is planned, but we do not know yet whether it can be done.
   They would also bring Windows' own Start menu and taskbar, which are XAML programs in such packages; until then
-  PocketNT has its own. XAML talks to the compositor in an undocumented protocol, and the packages need
+  JilowaNT has its own. XAML talks to the compositor in an undocumented protocol, and the packages need
   identity, a state repository and activation, so this is a project of its own.
 
 ## Known limits
@@ -421,8 +421,8 @@ Apart from what the next versions are about:
 - 32-bit PowerShell prints an error at its end after commands such as `Get-CimInstance`. Their results are right.
 - Debuggers do not work: a program cannot be started under one, nor one be attached.
 - Remote Desktop Connection stops where it asks for the password, in a window made with XAML.
-- AAC sound does not play: Windows' decoder asks for a license check that PocketNT does not have.
-- Where a program draws its caret itself, PocketNT looks for it in the picture after a tap. A caret that does not blink, or
+- AAC sound does not play: Windows' decoder asks for a license check that JilowaNT does not have.
+- Where a program draws its caret itself, JilowaNT looks for it in the picture after a tap. A caret that does not blink, or
   fades, is not found; then the keyboard has to be opened from the bar.
 - Edge's pages do not run in app containers, which need the firewall's service, and its first-run pages
   are turned off. Restricted tokens and integrity levels are kept but not enforced, so its sandbox

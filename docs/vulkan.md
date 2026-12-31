@@ -1,10 +1,10 @@
 # Vulkan for Windows programs
 
-Tracked under [issue #132](https://github.com/kumarsumit68439-code/JilowaNT/issues/132) (*Games and emulators* for PocketNT 0.3).
+Tracked under [issue #132](https://github.com/kumarsumit68439-code/JilowaNT/issues/132) (*Games and emulators* for JilowaNT 0.3).
 
 ## Architecture
 
-PocketNT runs Windows Vulkan programs on the host Vulkan driver by keeping the guest Windows ICD and the host daemon separate, using the same `memfd` ring + `SOCK_SEQPACKET` transport pattern as `driver/gpu/` and `driver/umd/`:
+JilowaNT runs Windows Vulkan programs on the host Vulkan driver by keeping the guest Windows ICD and the host daemon separate, using the same `memfd` ring + `SOCK_SEQPACKET` transport pattern as `driver/gpu/` and `driver/umd/`:
 
 ```text
 Direct3D:  program -> d3d11.dll    -> pntd3d.dll ──memfd ring + arenas───► pntgpu -> Host Vulkan
@@ -34,5 +34,5 @@ A Windows process cannot link against the host's `libvulkan.so` directly, so `pn
 
 ## Limits
 
-- Games that require a kernel anti-cheat driver cannot run on PocketNT.
+- Games that require a kernel anti-cheat driver cannot run on JilowaNT.
 - 32-bit x86 (`pntvk32.dll`) is built by `scripts/build_driver.sh`, but WOW64 ICD registration (`SysWOW64\pntvk.json` / `WOW6432Node` / `VulkanDriverNameWow`) is intentionally disabled until `pntvk32.dll` is brought to parity with ARM64 and x64, so 32-bit apps fall back cleanly to Direct3D/OpenGL.

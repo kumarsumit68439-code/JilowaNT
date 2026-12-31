@@ -1,7 +1,7 @@
 # Windows user-mode boot
 
 The [current boot path](architecture.md) hands control to the Windows loader in
-`LdrInitializeThunk`. It starts Microsoft's SCM on demand. One PocketNT host
+`LdrInitializeThunk`. It starts Microsoft's SCM on demand. One JilowaNT host
 shares its kernel state between Windows session 0 (services) and session 1
 (interactive programs). The host's random IPC identifier is independent of both.
 

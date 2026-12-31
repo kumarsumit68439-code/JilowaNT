@@ -4,7 +4,7 @@ import Layout from '@theme/Layout';
 import type {Build, Program, Software as List} from '../../plugins/software';
 import styles from './Software.module.css';
 
-const github = 'https://github.com/everettjf/PocketNT';
+const github = 'https://github.com/kumarsumit68439-code/JilowaNT';
 const KINDS = {all: 'All', arm64: 'ARM64', x64: 'x64', x86: 'x86'} as const;
 type Kind = keyof typeof KINDS;
 
@@ -41,7 +41,7 @@ export default function Software({software}: {software: List}) {
   const reported = software.reported.filter((p) => wanted(p.name));
   const shown = software.programs.filter((p: Program) => (kind === 'all' || p[kind]) && wanted(p.name));
   return (
-    <Layout title="Software that runs" description="Windows programs tested with PocketNT, for ARM64, x64 and x86: what to download, what was tried, and what does not work.">
+    <Layout title="Software that runs" description="Windows programs tested with JilowaNT, for ARM64, x64 and x86: what to download, what was tried, and what does not work.">
       <main className={styles.wrap}>
         <h1>Software that runs</h1>
         <p className={styles.lead}>
@@ -72,7 +72,7 @@ export default function Software({software}: {software: List}) {
         {kind === 'all' && reported.length > 0 && (
           <section aria-labelledby="reported">
             <h2 id="reported" className={styles.reported}>Reported by users</h2>
-            <p>We have not tried these ourselves: people who use PocketNT told us of them.</p>
+            <p>We have not tried these ourselves: people who use JilowaNT told us of them.</p>
             <ul className={styles.list}>
               {reported.map((p) => (
                 <li key={p.name}>

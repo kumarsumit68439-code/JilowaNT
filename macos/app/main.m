@@ -178,7 +178,7 @@ static void failed(const char* text) {
 // ---- new versions ----
 
 // The address that the page of the latest release leads to ends in its version. At most once a day, unless the user asks.
-static NSString* const kLatest = @"https://github.com/everettjf/PocketNT/releases/latest";
+static NSString* const kLatest = @"https://github.com/kumarsumit68439-code/JilowaNT/releases/latest";
 
 - (void)lookForUpdates:(id)sender {
     NSUserDefaults* d = NSUserDefaults.standardUserDefaults;
@@ -316,7 +316,7 @@ static NSString* const kLatest = @"https://github.com/everettjf/PocketNT/release
 - (void)explorer:(id)sender { [self run:@[@"explorer.exe"]]; }
 - (void)restart:(id)sender { [self run:@[@"pntshell.exe", @"restart"]]; }
 - (void)printScreen:(id)sender { [self strike:@[@0x2C]]; }
-- (void)help:(id)sender { [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://github.com/everettjf/PocketNT/blob/main/docs/macos.md"]]; }
+- (void)help:(id)sender { [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://github.com/kumarsumit68439-code/JilowaNT/blob/main/docs/macos.md"]]; }
 
 - (void)makeMenus {
     NSMenu* bar = [NSMenu new];

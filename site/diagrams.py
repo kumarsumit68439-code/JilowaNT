@@ -41,11 +41,11 @@ class Drawing:
 
 
 def architecture():
-    title = 'PocketNT from top to bottom: programs, Windows\u2019 DLLs, system calls, PocketNT, and below it Android, Linux (beta) or macOS (beta)'
+    title = 'JilowaNT from top to bottom: programs, Windows\u2019 DLLs, system calls, JilowaNT, and below it Android, Linux (beta) or macOS (beta)'
     layers = [
         ('coral', 'Programs', 'unmodified', ['Explorer', 'PowerShell', 'Firefox', 'LibreOffice', '.NET', 'your own'], None),
         ('sun', 'Windows\u2019 DLLs', 'Microsoft\u2019s', ['ntdll', 'kernel32', 'user32', 'd3d11', 'shell32', '\u2026'], 'system calls, caught with seccomp'),
-        ('sky', 'PocketNT', 'our kernel', ['Memory', 'Processes', 'Files', 'Messages', 'Network', 'Registry', 'Windows', 'GDI', 'Direct3D', 'Sound', 'Shell', 'Security'],
+        ('sky', 'JilowaNT', 'our kernel', ['Memory', 'Processes', 'Files', 'Messages', 'Network', 'Registry', 'Windows', 'GDI', 'Direct3D', 'Sound', 'Shell', 'Security'],
          'ordinary processes, without root'),
     ]
     hosts = [
@@ -98,7 +98,7 @@ def architecture():
 
 
 def syscall():
-    title = 'The way of a system call: Notepad, kernel32, ntdll, svc, seccomp, PocketNT\u2019s handler, Linux, and back'
+    title = 'The way of a system call: Notepad, kernel32, ntdll, svc, seccomp, JilowaNT\u2019s handler, Linux, and back'
     ours = [('SIGSYS handler', 'saves the registers,', 'looks the number up'), ('NtCreateFile', 'our own: paths, rights,', 'share modes, handles'), ('Linux', 'openat, fcntl, \u2026')]
     theirs = [('Notepad', 'wants to open a file'), ('kernel32', 'CreateFileW'), ('ntdll', 'NtCreateFile:', 'svc, number in x8')]
     d = Drawing(800, title)
@@ -106,7 +106,7 @@ def syscall():
     d.box(16, 16, 768, 142, 'coral', 16)
     d.text(32, 43, 'Windows code, on the phone\u2019s processor', 16, 700, 'start')
     d.box(16, 212, 768, 142, 'lime', 16)
-    d.text(32, 239, 'PocketNT, in the same process', 16, 700, 'start')
+    d.text(32, 239, 'JilowaNT, in the same process', 16, 700, 'start')
     for i in range(3):
         d.card(xs[i], 56, 218, 88, CARD, *theirs[i])
         d.card(xs[i], 252, 218, 88, CARD, *ours[2 - i])
@@ -123,7 +123,7 @@ def syscall():
     d.box(16, 16, 368, 288, 'coral', 16)
     d.text(32, 43, 'Windows code', 16, 700, 'start')
     d.box(16, 360, 368, 320, 'lime', 16)
-    d.text(32, 387, 'PocketNT', 16, 700, 'start')
+    d.text(32, 387, 'JilowaNT', 16, 700, 'start')
     y = 56
     for i, (card, h) in enumerate(zip(theirs, (60, 60, 76))):
         d.card(32, y, 336, h, CARD, *card)

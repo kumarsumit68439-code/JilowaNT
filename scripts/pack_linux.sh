@@ -20,7 +20,7 @@ cp build/linux-$cpu/{pocketnt-desktop,pntgpu,pntvk} "$out/"
 ln -s pocketnt-desktop "$out/pntsound"  # by which name it is the sound of a session
 cp site/static/icon-180.png "$out/pocketnt.png"
 cp build/linux-src/SDL3-*/LICENSE.txt "$out/licenses/SDL.txt"
-sed -E 's#\]\((\.\./)?([a-zA-Z-]+\.md)#](https://github.com/everettjf/PocketNT/blob/main/docs/\2#g' docs/linux.md > "$out/README.md"
+sed -E 's#\]\((\.\./)?([a-zA-Z-]+\.md)#](https://github.com/kumarsumit68439-code/JilowaNT/blob/main/docs/\2#g' docs/linux.md > "$out/README.md"
 # windows/ goes into System32 and windows32/ into SysWOW64. In a Windows for x64 the drivers for x64 have the plain names.
 drivers="d3d audio sxs ui gl vk"
 if [ $cpu = x64 ]; then

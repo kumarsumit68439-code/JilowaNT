@@ -4,10 +4,10 @@ import type * as Preset from '@docusaurus/preset-classic';
 import repoLinks from './plugins/repo-links';
 import software from './plugins/software';
 
-const github = 'https://github.com/everettjf/PocketNT';
+const github = 'https://github.com/kumarsumit68439-code/JilowaNT';
 
 const config: Config = {
-  title: 'PocketNT',
+  title: 'JilowaNT',
   tagline: 'Windows programs on Android, and in beta on Linux and Mac',
   favicon: 'icon.svg',
   url: 'https://pocketnt.com',
@@ -32,11 +32,11 @@ const config: Config = {
           beforeDefaultRemarkPlugins: [repoLinks],
         },
         blog: {
-          blogTitle: 'The PocketNT blog',
-          blogDescription: 'What is new in PocketNT, and how it works inside.',
+          blogTitle: 'The JilowaNT blog',
+          blogDescription: 'What is new in JilowaNT, and how it works inside.',
           blogSidebarTitle: 'All posts',
           blogSidebarCount: 'ALL',
-          feedOptions: {type: ['rss', 'atom'], title: 'PocketNT', xslt: true},
+          feedOptions: {type: ['rss', 'atom'], title: 'JilowaNT', xslt: true},
           onInlineTags: 'throw',
           onInlineAuthors: 'throw',
           onUntruncatedBlogPosts: 'throw',
@@ -53,7 +53,7 @@ const config: Config = {
     metadata: [{name: 'twitter:card', content: 'summary_large_image'}],
     colorMode: {respectPrefersColorScheme: true},
     navbar: {
-      title: 'PocketNT',
+      title: 'JilowaNT',
       logo: {alt: '', src: 'icon.svg', width: 32, height: 32},
       items: [
         {type: 'docSidebar', sidebarId: 'docs', label: 'Documents', position: 'left'},
@@ -86,7 +86,7 @@ const config: Config = {
           ],
         },
         {
-          title: 'PocketNT',
+          title: 'JilowaNT',
           items: [
             {label: 'Blog', to: '/blog'},
             {label: 'Source', href: github},
@@ -95,8 +95,8 @@ const config: Config = {
         },
       ],
       copyright: `
-        <p>Thanks to <a href="https://github.com/tiann/iDroid">iDroid</a>, which runs iOS on Android and gave us the idea for PocketNT. The code here is our own, without Microsoft code.</p>
-        <p>PocketNT is an independent project, not affiliated with or endorsed by Microsoft, Google, Apple or Canonical. Windows is a trademark of Microsoft, Android of Google, Mac and macOS of Apple, Ubuntu of Canonical, and Linux of Linus Torvalds.</p>
+        <p>Thanks to <a href="https://github.com/tiann/iDroid">iDroid</a>, which runs iOS on Android and gave us the idea for JilowaNT. The code here is our own, without Microsoft code.</p>
+        <p>JilowaNT is an independent project, not affiliated with or endorsed by Microsoft, Google, Apple or Canonical. Windows is a trademark of Microsoft, Android of Google, Mac and macOS of Apple, Ubuntu of Canonical, and Linux of Linus Torvalds.</p>
         <p>The Android robot in the icon is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>`,
     },
     prism: {theme: prismThemes.github, darkTheme: prismThemes.vsDark, additionalLanguages: ['bash']},

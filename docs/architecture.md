@@ -1,16 +1,16 @@
 # Architecture
 
-PocketNT is one program, `pocketnt`, that plays the part of the Windows kernel for the
+JilowaNT is one program, `pocketnt`, that plays the part of the Windows kernel for the
 Windows code it loads. This page follows a program from start to its first window.
 
-![From top to bottom: unmodified programs; Windows' own DLLs; system calls, caught with seccomp; PocketNT with its kernel, drivers and shell; and below it Android, Linux (beta) or macOS (beta)](images/architecture.svg)
+![From top to bottom: unmodified programs; Windows' own DLLs; system calls, caught with seccomp; JilowaNT with its kernel, drivers and shell; and below it Android, Linux (beta) or macOS (beta)](images/architecture.svg)
 
 Most of it is written for a phone. [On computers](#on-computers), which are in beta, the kernel is the same, and what lies below it is not:
 
 | | Android | Linux (beta) | macOS (beta) |
 | --- | --- | --- | --- |
 | Processor | ARM64 | ARM64, x64 | Apple chips |
-| Linux below the kernel | the phone's | the computer's | a small one that PocketNT brings, in a virtual machine |
+| Linux below the kernel | the phone's | the computer's | a small one that JilowaNT brings, in a virtual machine |
 | x64 programs | Prism | on x64, the processor itself; on ARM64, Prism | Prism |
 | 32-bit programs | Prism | on x64, the processor itself; on ARM64, Prism | Prism |
 | GPU | the phone's Vulkan driver | the system's Vulkan driver | Metal, through MoltenVK |
@@ -41,7 +41,7 @@ and the state of kernel objects that more than one process uses (`ke.hpp`) are t
 thread, KUSER_SHARED_DATA, the process parameters, the
 API set schema and the NLS tables. The thread enters `LdrInitializeThunk`, and the
 Windows loader in `ntdll` takes over: it loads DLLs, runs their initializers and calls the
-program's entry point. PocketNT only answers its system calls.
+program's entry point. JilowaNT only answers its system calls.
 
 The page with the time that programs read (KUSER_SHARED_DATA) is one for the session. The host keeps it: 250 times a
 second while something is drawn, 64 times when nothing happens.
@@ -154,10 +154,10 @@ x64 programs. What differs is listed in the file, and `image.cpp` applies it whe
 assemblies in WinSxS. Here (`sxs.cpp`) it says two things: common controls are always version 6, and
 where the DLLs of assemblies are. Private assemblies are directories next to the program. Shared ones, such as the libraries
 of Visual C++ 2005 and 2008, are put into WinSxS by installers, through `sxs.dll`. Windows' own leaves that to its servicing service,
-which PocketNT does not have, so programs get `pntsxs.dll` (`driver/sxs`): it keeps shared assemblies as files, and passes the rest on to
+which JilowaNT does not have, so programs get `pntsxs.dll` (`driver/sxs`): it keeps shared assemblies as files, and passes the rest on to
 Windows' `sxs.dll`. Of several versions of a shared DLL, programs get the newest.
 
-**x64 programs.** PocketNT has no translator. Windows 11 for Arm brings one, Prism (`xtajit64.dll`), an ordinary DLL that `ntdll` loads
+**x64 programs.** JilowaNT has no translator. Windows 11 for Arm brings one, Prism (`xtajit64.dll`), an ordinary DLL that `ntdll` loads
 into the process of an x64 program. System DLLs run in their x64 view, whose code is still ARM64 (Microsoft calls it
 [ARM64EC](https://learn.microsoft.com/en-us/windows/arm/arm64ec)), so only the program's own code is translated. What the kernel does for it:
 
@@ -434,7 +434,7 @@ for them. 32-bit programs run on an x64 processor itself, through Windows' own `
 once, without which real processors refuse it whatever its base is. Before Windows hears of a GPU, `pntgpu` tries its driver in a process of its
 own, since a driver that fails often takes the process along.
 
-**Mac.** There is no Linux below, so PocketNT brings one, in a virtual machine of the Mac's own hypervisor. `macos/guest` is its only program
+**Mac.** There is no Linux below, so JilowaNT brings one, in a virtual machine of the Mac's own hypervisor. `macos/guest` is its only program
 that is always there, `macos/host` the Mac's side, and vsock connects the two. `C:` is a disk in a file; the Mac's folders come through virtiofs. The
 picture of the desktop, and the memory that Direct3D shares with `pntgpu`, are files in one such folder that both sides have mapped, so nothing is
 copied: `pntgpu` runs on the Mac, outside of the machine, and draws with MoltenVK. Metal has neither geometry shaders nor stream output. The
